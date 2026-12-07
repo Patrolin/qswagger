@@ -240,8 +240,7 @@ get_request_name :: proc(request: SwaggerRequest) -> string {
 		} else if c == '-' {
 			fmt.sbprint(&builder, '_')
 		} else {
-			if was_slash {fmt.sbprint(&builder, unicode.to_upper(c))}
-			else {fmt.sbprint(&builder, c)}
+			if was_slash {fmt.sbprint(&builder, unicode.to_upper(c))} else {fmt.sbprint(&builder, c)}
 		}
 		was_slash = false
 	}
@@ -411,7 +410,9 @@ print_typescript_api :: proc(group: string, api: SwaggerApi) -> string {
 		   body_is_multipart {
 			fmt.sbprintln(&builder, "        const formData = new FormData();")
 			for k in sort_keys(v.model) {
-				fmt.sbprintfln(&builder, "        formData.append('%v', body.%v);", k, k)
+				value := v.model[k]
+				primitive, primitive_ok := value.(SwaggerModelPropertyPrimitive)
+				fmt.sbprintfln(&builder, "        formData.append('%v', body.%v as any);", k, k)
 			}
 		}
 		fmt.sbprintln(&builder, "        return await this.request({")
