@@ -410,8 +410,8 @@ print_typescript_api :: proc(group: string, api: SwaggerApi) -> string {
 		   body_is_multipart {
 			fmt.sbprintln(&builder, "        const formData = new FormData();")
 			for k in sort_keys(v.model) {
-				value := v.model[k]
-				primitive, primitive_ok := value.(SwaggerModelPropertyPrimitive)
+				//value := v.model[k]
+				//primitive, primitive_ok := value.(SwaggerModelPropertyPrimitive)
 				fmt.sbprintfln(&builder, "        formData.append('%v', body.%v as any);", k, k)
 			}
 		}
